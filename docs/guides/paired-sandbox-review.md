@@ -18,5 +18,3 @@ Sign in as an owner of the Sandbox workspace in your SignuDoc Agents app. Connec
 ## Check the receipt yourself
 
 Open the job in SignuDoc and look for **Delivery accepted** and **Receipt published**. Under **Verify the delivery → Published Dual receipt**, choose **View receipt on Dual**. Match the object ID and fingerprint against SignuDoc and open the mint action to confirm its status is **Completed**. The public fingerprint identifies the acceptance. The signed answer stays in the workspace.
-
-[Open the example receipt](https://api-sandbox.dual.network/public/objects/6b1318d445ab78f7c4dd511a) · [Open its completed mint action](https://api-sandbox.dual.network/public/action-logs?id=6b1318d445ab78f7c4dd511b&limit=1)

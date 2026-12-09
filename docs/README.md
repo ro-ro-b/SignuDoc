@@ -13,3 +13,4 @@
 - [Backup and restore](backup-and-restore.md)
 - [Development](development.md)
 - [Connect an assistant](product-mcp.md)
+- [Run a paired ChatGPT and Claude review on a hosted installation](guides/paired-sandbox-review.md)
