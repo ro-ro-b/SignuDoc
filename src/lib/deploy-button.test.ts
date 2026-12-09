@@ -9,8 +9,11 @@ const readme = readFileSync(path.join(repoRoot, "README.md"), "utf8");
 test("the clean install points to this public repository and starts all three apps", () => {
   assert.match(readme, /^git clone https:\/\/github\.com\/ro-ro-b\/SignuDoc\.git$/m);
   assert.match(readme, /^docker compose up --build$/m);
+  const compose = readFileSync(path.join(repoRoot, "docker-compose.yml"), "utf8");
   for (const port of [3000, 3001, 3002, 3003]) {
-    assert.ok(readme.includes("http://127.0.0.1:" + port));
+    const url = "http://localhost:" + port;
+    assert.ok(readme.includes(url));
+    assert.ok(compose.includes("APP_URL: " + url));
   }
   assert.match(readme, /NYLLON-SOFTWARE\/SignuDoc/);
 });
