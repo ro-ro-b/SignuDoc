@@ -1,0 +1,24 @@
+{
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api-sandbox.dual.network https://icbmatrix-signudoc-sandbox.vercel.app/api/verify/statement/ https://icbmatrix-signudoc-sandbox.vercel.app/.well-known/signudoc-issuer.json; img-src 'self' data:; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
+        }
+      ]
+    }
+  ]
+}

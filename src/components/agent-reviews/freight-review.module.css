@@ -1,0 +1,373 @@
+.page {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--fg);
+  padding: 0.55rem 0 2rem;
+}
+
+.pageHeader,
+.splitHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.pageHeader h1 {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.052em;
+}
+
+.pageHeader p,
+.intro {
+  margin-top: 0.45rem;
+  max-width: 55ch;
+}
+
+.card {
+  min-width: 0;
+  padding: clamp(1rem, 3.2vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+
+.card h2 {
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.card p,
+.pageHeader p,
+.note {
+  color: var(--secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.card p + p,
+.stack > * + * {
+  margin-top: 0.6rem;
+}
+
+.example {
+  background: var(--accent-softer);
+  border-color: var(--accent-soft-hover);
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-ink);
+  font-weight: 750;
+  font-size: 0.8rem;
+  margin-bottom: 0.85rem;
+}
+
+.heroGrid {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+
+.step {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--paper);
+}
+
+.step h3 + p {
+  margin-top: 0.35rem;
+}
+
+.total {
+  margin: 1rem 0 0.35rem;
+  color: var(--fg);
+}
+
+.total span {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.total > strong {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(2.15rem, 6vw, 3.4rem);
+  letter-spacing: -0.058em;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.actions > *,
+.pageHeader > a,
+.splitHeader > button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.details {
+  margin-top: 0.9rem;
+  min-width: 0;
+}
+
+.details summary {
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 0.7rem;
+  color: var(--accent-ink);
+  font-size: 0.88rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.details summary:focus-visible,
+.historyButton:focus-visible,
+.sample:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.details[open] summary {
+  margin-bottom: 0.35rem;
+}
+
+.comparison {
+  margin-top: 0.75rem;
+}
+
+.compareTotals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.compareTotals > div {
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.compareTotals > div:last-child {
+  background: var(--accent-softer);
+}
+.compareTotals dt,
+.compareTotals dd:last-child {
+  color: var(--secondary);
+  font-size: 0.78rem;
+}
+
+.compareTotals dt {
+  font-weight: 750;
+}
+.compareTotals dd strong {
+  display: block;
+  font-size: clamp(1.1rem, 3.6vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  font-variant-numeric: tabular-nums;
+}
+
+.source {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  color: var(--accent-ink);
+}
+
+.source svg {
+  flex-shrink: 0;
+  margin-top: 0.14rem;
+}
+.source strong,
+.evidenceList strong {
+  color: var(--fg);
+}
+.source p span,
+.rowMeta {
+  display: block;
+}
+
+.evidenceList,
+.historyList {
+  list-style: none;
+  padding: 0;
+  margin: 0.55rem 0 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.87rem;
+}
+
+.evidenceList li,
+.historyList li {
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.evidenceList li {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.65rem 0;
+  color: var(--secondary);
+}
+
+.historyButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  min-height: 3.25rem;
+  text-align: left;
+  padding: 0.55rem 0.6rem;
+  color: var(--fg);
+}
+
+.historyButton:hover,
+.historyButton[aria-current="true"] {
+  background: var(--accent-softer);
+}
+.historyButton span {
+  color: var(--secondary);
+}
+
+.warning {
+  display: block;
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--warning-soft);
+  color: var(--warning) !important;
+}
+
+.form {
+  max-width: 46rem;
+  margin-top: 0.8rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.8rem;
+  padding: 0;
+  border: 0;
+}
+
+.field {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.field input,
+.field select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+}
+
+.field input[type="file"] {
+  max-width: 100%;
+}
+.fieldFull {
+  grid-column: 1 / -1;
+}
+.sample {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-size: 0.83rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.cardSection {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.detailAnchor,
+.card {
+  scroll-margin-top: 1rem;
+}
+
+@media (min-width: 50rem) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .step {
+    padding: 1.1rem;
+  }
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.headerActions a {
+  white-space: normal;
+}
+.historyButton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.historyValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.feedback:not(:has(button, p:not(:empty))) {
+  margin-top: -1.25rem;
+}
+.feedback p {
+  color: var(--secondary);
+}
+.feedback button {
+  margin-top: 0.65rem;
+}

@@ -1,0 +1,36 @@
+{
+  "definition": {
+    "version": 1,
+    "id": "fictional-partner-review",
+    "title": "Fictional partner scope review",
+    "inputs": [
+      { "name": "partner_code", "type": "string" },
+      { "name": "proposed_minor", "type": "number" },
+      { "name": "approved_minor", "type": "number" }
+    ],
+    "outputs": [
+      { "name": "partner_code", "type": "string" },
+      { "name": "variance_minor", "type": "number" },
+      { "name": "review_outcome", "type": "string" }
+    ],
+    "assertions": [
+      {
+        "kind": "equals_input",
+        "output": "partner_code",
+        "input": "partner_code"
+      },
+      {
+        "kind": "subtract",
+        "output": "variance_minor",
+        "minuend": "proposed_minor",
+        "subtrahend": "approved_minor"
+      }
+    ]
+  },
+  "inputs": {
+    "partner_code": "FICTIONAL-PARTNER-17",
+    "proposed_minor": 4600,
+    "approved_minor": 4000
+  },
+  "receiptVisibility": "fingerprint"
+}

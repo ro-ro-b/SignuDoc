@@ -1,0 +1,26 @@
+{
+  "definition": {
+    "version": 1,
+    "id": "site-inspection-completion",
+    "title": "Fictional site inspection completion",
+    "revision": 1,
+    "allowClarification": true,
+    "allowCorrections": true,
+    "inputs": [
+      { "name": "inspection_id", "type": "string", "required": true },
+      { "name": "all_required_photos_present", "type": "boolean", "required": true }
+    ],
+    "outputs": [
+      { "name": "inspection_id", "type": "string", "required": true },
+      { "name": "inspection_complete", "type": "boolean", "required": true }
+    ],
+    "assertions": [
+      { "kind": "equals_input", "output": "inspection_id", "input": "inspection_id" },
+      { "kind": "equals_input", "output": "inspection_complete", "input": "all_required_photos_present" }
+    ]
+  },
+  "inputs": {
+    "inspection_id": "DEMO-INSPECTION-104",
+    "all_required_photos_present": true
+  }
+}

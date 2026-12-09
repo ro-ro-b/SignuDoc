@@ -1,0 +1,91 @@
+.frame {
+  display: grid;
+  grid-template-areas:
+    "identity controls"
+    "navigation navigation";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.125rem;
+  padding-block: 0.375rem;
+}
+
+.identity {
+  grid-area: identity;
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.75rem;
+}
+
+.identity > a {
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+
+.navigation {
+  grid-area: navigation;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.25rem;
+}
+
+.controls {
+  grid-area: controls;
+}
+
+.content {
+  scroll-margin-block-start: 13rem;
+}
+
+@media (width < 370px) {
+  .frame {
+    column-gap: 0.375rem;
+  }
+
+  .identity > a {
+    column-gap: 0.375rem;
+  }
+
+  .identity > a > [aria-hidden="true"] {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+
+  .navigation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .navigation > :is(a, button) {
+    padding-inline: 0;
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .frame {
+    row-gap: 0.25rem;
+    padding-block: 0.5rem;
+  }
+
+  .content {
+    scroll-margin-block-start: 9rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .frame {
+    grid-template-areas: "identity navigation controls";
+    grid-template-columns: minmax(0, 1fr) max-content auto;
+    width: min(1280px, calc(100% - 2rem));
+    column-gap: 1rem;
+    padding-block: 0.75rem;
+  }
+
+  .content {
+    scroll-margin-block-start: 7rem;
+  }
+}

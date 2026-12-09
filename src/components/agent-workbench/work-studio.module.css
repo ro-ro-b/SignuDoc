@@ -1,0 +1,633 @@
+.studio {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.6vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  color: var(--fg);
+}
+
+.studio [hidden] {
+  display: none;
+}
+
+.studio h1,
+.studio h2,
+.studio h3,
+.studio h4,
+.studio p {
+  margin: 0;
+}
+
+.studio h1 {
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.studio h2 {
+  font-size: 1rem;
+  font-weight: 740;
+  line-height: 1.35;
+}
+
+.studio h3,
+.studio h4 {
+  font-size: 0.9rem;
+  font-weight: 720;
+  line-height: 1.4;
+}
+
+.studio p {
+  color: var(--secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.studioHeading p {
+  margin-top: 0.3rem;
+}
+
+.paths,
+.optionGrid,
+.goalFields,
+.comparison {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.paths article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.025rem;
+  min-width: 0;
+  padding: clamp(0.875rem, 2vw, 1.125rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.paths .ownChecks {
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: var(--accent-softer);
+}
+
+.delegate {
+  background: var(--surface);
+}
+
+.paths article header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.paths p {
+  margin-top: 0.225rem;
+}
+
+.pathIcon {
+  display: grid;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--accent-ink);
+}
+
+.ownChecks .pathIcon {
+  background: var(--accent-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actions > *,
+.paths article > button,
+.historyHeading > button,
+.runBar button,
+.saveBar button {
+  white-space: normal;
+  text-align: left;
+}
+
+.optionGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.samples .optionGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.samples h2 {
+  margin-bottom: 0.55rem;
+}
+
+.option,
+.caseButton,
+.versionButton {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--fg);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.option {
+  align-content: start;
+  padding: 0.85rem;
+}
+
+.option strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+}
+
+.option svg {
+  flex: 0 0 auto;
+  color: var(--accent-ink);
+}
+
+.option span {
+  color: var(--secondary);
+  font-size: 0.79rem;
+}
+
+.option:enabled,
+.caseButton:enabled,
+.versionButton:enabled {
+  cursor: pointer;
+}
+
+.option:not(:disabled):hover,
+.caseButton:enabled:hover,
+.versionButton:enabled:hover,
+.caseButton[aria-current="true"],
+.versionButton[aria-current="true"] {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: var(--accent-softer);
+}
+
+.option:focus-visible,
+.caseButton:focus-visible,
+.versionButton:focus-visible,
+.specialist:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.option:disabled,
+.caseButton:disabled,
+.versionButton:disabled {
+  opacity: 0.65;
+}
+
+.editor,
+.history {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.editor {
+  border-top: 3px solid var(--accent);
+}
+
+.editorHeader,
+.historyHeading,
+.resultsHeading,
+.ruleHeading,
+.saveBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.editorHeader,
+.historyHeading,
+.resultsHeading,
+.form,
+.saveBar {
+  padding: 1rem clamp(0.8rem, 2.4vw, 1.25rem);
+}
+
+.editorHeader,
+.historyHeading {
+  border-bottom: 1px solid var(--border);
+}
+
+.editorHeader h2,
+.resultsHeading h3 {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.editorHeader h2:focus,
+.resultsHeading h3:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.editorHeader p,
+.historyHeading p,
+.resultsHeading p,
+.ruleHeading p {
+  margin-top: 0.2rem;
+}
+
+.form,
+.fields,
+.checkList,
+.evidenceCard {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.875rem;
+}
+
+.form {
+  gap: 1.05rem;
+}
+
+.fields:disabled > * {
+  opacity: 0.78;
+}
+
+.goalFields {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: start;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  color: var(--fg);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.field small {
+  margin-left: 0.2em;
+  color: var(--secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.field textarea {
+  min-height: 3.75rem;
+  resize: vertical;
+}
+
+.evidenceCard {
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--surface);
+}
+
+.evidenceCard legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 0.86rem;
+  font-weight: 690;
+  overflow-wrap: anywhere;
+}
+
+.checkRule,
+.observations {
+  display: grid;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.checkRule {
+  clear: both;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.25rem, 100%), 1fr));
+}
+
+.observations {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+}
+
+.runBar {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.studio .error {
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hint svg {
+  flex: 0 0 auto;
+}
+
+.results {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.resultsHeading {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.statusPill {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 1.65rem;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statusPill[data-status="pass"] {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.statusPill[data-status="attention"] {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.findings {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.75rem clamp(0.8rem, 2.4vw, 1.25rem) 1rem;
+  list-style: none;
+}
+
+.findings li {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.comparison > div {
+  min-width: 0;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+}
+
+.comparison > div:last-child {
+  background: var(--accent-softer);
+  border-color: color-mix(in srgb, var(--accent) 20%, var(--border));
+}
+
+.studio .comparisonLabel {
+  margin-bottom: 0.3rem;
+  color: var(--fg);
+  font-size: 0.75rem;
+  font-weight: 720;
+}
+
+.reading {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.studio .reason {
+  color: var(--fg);
+}
+
+.readingFact strong {
+  margin-right: 0.25em;
+  font-weight: 650;
+}
+
+.studio .muted,
+.studio .readingFact {
+  font-size: 0.79rem;
+}
+
+.saveBar {
+  align-items: center;
+  border-top: 1px solid var(--border);
+}
+
+.studio .saveMessage,
+.saveFeedback,
+.history > .error,
+.studio .empty {
+  padding: 0.75rem clamp(0.8rem, 2.4vw, 1.25rem);
+}
+
+.saveFeedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0;
+}
+
+.studio .saveMessage {
+  padding-top: 0;
+  color: var(--success);
+}
+
+.historyHeading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.historyHeading h2 svg {
+  color: var(--accent-ink);
+}
+
+.caseList {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.75rem clamp(0.8rem, 2.4vw, 1.25rem);
+  list-style: none;
+}
+
+.caseButton {
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem;
+}
+
+.caseButton > svg {
+  color: var(--accent-ink);
+}
+
+.caseLabel,
+.caseMeta {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 0.78rem;
+}
+
+.caseLabel strong {
+  font-size: 0.86rem;
+}
+
+.caseLabel {
+  overflow-wrap: anywhere;
+}
+
+.caseLabel span,
+.caseMeta,
+.versionButton time {
+  color: var(--secondary);
+}
+
+.caseMeta {
+  justify-items: end;
+  text-align: right;
+}
+
+.versions {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.45rem 0 0.2rem 1.2rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.versions ol {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versionButton {
+  width: 100%;
+  min-height: 2.4rem;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.78rem;
+}
+
+.specialist {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.35rem;
+  min-height: 2rem;
+  color: var(--secondary);
+  font-size: 0.8rem;
+}
+
+.specialist:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 700px) {
+  .paths,
+  .goalFields {
+    grid-template-columns: 1fr;
+  }
+
+  .optionGrid,
+  .samples .optionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editorHeader,
+  .ruleHeading,
+  .historyHeading,
+  .saveBar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .samples .optionGrid,
+  .comparison,
+  .observations {
+    grid-template-columns: 1fr;
+  }
+
+  .observations button {
+    justify-self: end;
+  }
+
+  .caseButton {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .caseMeta {
+    grid-column: 2;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .versionButton {
+    grid-template-columns: 1fr auto;
+  }
+
+  .versionButton .statusPill {
+    grid-column: 1 / -1;
+  }
+
+  .resultsHeading {
+    flex-wrap: wrap;
+  }
+}

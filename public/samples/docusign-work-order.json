@@ -1,0 +1,74 @@
+{
+  "name": "Banksia lighting work order",
+  "description": "Fictional two-step work order for the SignuDoc importer.",
+  "documents": [
+    {
+      "documentId": "1",
+      "name": "Banksia lighting work order.pdf",
+      "fileExtension": "pdf",
+      "documentBase64": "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"
+    }
+  ],
+  "recipients": {
+    "signers": [
+      {
+        "recipientId": "1",
+        "roleName": "Site technician",
+        "routingOrder": "1",
+        "tabs": {
+          "textTabs": [
+            {
+              "tabLabel": "Circuit reference",
+              "documentId": "1",
+              "pageNumber": "1",
+              "xPosition": "44",
+              "yPosition": "444",
+              "width": "253",
+              "height": "24",
+              "required": "true"
+            }
+          ],
+          "signHereTabs": [
+            {
+              "tabLabel": "Technician signature",
+              "documentId": "1",
+              "pageNumber": "1",
+              "xPosition": "44",
+              "yPosition": "486",
+              "width": "263",
+              "height": "36",
+              "required": "true"
+            }
+          ]
+        }
+      },
+      {
+        "recipientId": "2",
+        "roleName": "Client representative",
+        "routingOrder": "2",
+        "tabs": {
+          "initialHereTabs": [
+            {
+              "documentId": "1",
+              "tabLabel": "Handover initials",
+              "anchorString": "Handover initials",
+              "required": "true"
+            }
+          ],
+          "signHereTabs": [
+            {
+              "tabLabel": "Client signature",
+              "documentId": "1",
+              "pageNumber": "1",
+              "xPosition": "244",
+              "yPosition": "653",
+              "width": "251",
+              "height": "36",
+              "required": "true"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

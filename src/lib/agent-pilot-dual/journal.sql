@@ -1,0 +1,2 @@
+-- Canonical DDL: db/migrations/20261124001000_agent_pilot_dual.sql.
+-- Applied by the existing migration runner; never run as part of a request.

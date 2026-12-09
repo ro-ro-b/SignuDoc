@@ -1,0 +1,15 @@
+# HubSpot deal agreements
+
+Connect one dedicated HubSpot test account to one SignuDoc workspace. The owner selects a deal record ID, one associated contact record ID and a saved, one-signer ordinary agreement template. The review shows the deal name, recipient and template. **Create reviewed draft** makes one draft for the deal. Open it for the usual **Start agreement on Dual** and **Send** steps. Once signed, return to **HubSpot deals** and choose **Write verified completion to deal**. A repeat opens the existing draft or reads back the existing receipt.
+
+## Configure the test account
+
+In the HubSpot account, give a dedicated server-side service key the deal read, deal write and contact read scopes (`crm.objects.deals.read`, `crm.objects.deals.write`, `crm.objects.contacts.read`). The provider’s account details endpoint also requires the base `oauth` account-identification scope. Register the numeric portal ID in `SIGNUDOC_HUBSPOT_PORTAL_ID`, the exact SignuDoc workspace ID in `SIGNUDOC_HUBSPOT_WORKSPACE_ID` and the server-side bearer credential in `SIGNUDOC_HUBSPOT_SERVICE_KEY`. A portal-scoped bearer credential from a supported private project app can use the same interface. The app checks the portal ID before accessing customer records. [HubSpot service keys](https://developers.hubspot.com/changelog/service-keys) · [Account details specification](https://github.com/HubSpot/HubSpot-public-api-spec-collection/blob/main/PublicApiSpecs/Account/Account%20Info/Rollouts/144923/2026-09/accountInfo.json)
+
+Pre-create two writable single-line text properties on Deal with internal names `signudoc_public_reference` and `signudoc_completion_receipt`. Reserve these properties exclusively for this connection. The workflow checks existing values before its PATCH. HubSpot’s documented Deal update does not provide a conditional compare-and-set against concurrent independent property writers. [Deal API](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/deals/guide)
+
+## Readback and recovery
+
+The server uses the fixed HubSpot API and the 2026-09 account, deal and contact endpoints. Both CRM IDs must be explicitly selected, and the deal’s returned contact associations must contain the selected contact. Missing associations, changed contact details, archived records, and absent destination properties hold the workflow. Private CRM fields stay in the workspace. [Contact API](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide)
+
+Writeback reads the sealed PDF, current agreement history and matching manifest. HubSpot receives the public SignuDoc business reference and a JSON receipt containing the Dual organization, object, completion action, state change and state hash, manifest digest and sealed PDF digest. SignuDoc marks the write verified only after reading the exact values back from the same deal. After a lost response, **Check deal receipt** reads those properties again. A write that never reached HubSpot stays unconfirmed for operator reconciliation. The stored intent prevents another automatic PATCH or replacement agreement.

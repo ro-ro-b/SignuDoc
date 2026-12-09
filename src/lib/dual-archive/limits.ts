@@ -1,0 +1,4 @@
+export const ARCHIVE_MAX_ASSET_BYTES = 10 * 1024 * 1024;
+const ASSET_OVERHEAD = 256;
+export const ARCHIVE_MAX_PDF_BYTES =
+  Math.floor(((ARCHIVE_MAX_ASSET_BYTES - ASSET_OVERHEAD) * 3) / 4) - 40;

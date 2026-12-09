@@ -1,0 +1,32 @@
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  flex: none;
+  gap: 0.55em;
+  color: #182432;
+  font-size: 1.07rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The letters occupy the lower 183 of the artwork’s 260 units. */
+.brand img {
+  height: 1.42cap;
+  width: auto;
+  flex: none;
+}
+
+.separator {
+  color: #505966;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@media (max-width: 32rem) {
+  .brand {
+    gap: 0.4em;
+    font-size: 0.98rem;
+  }
+}

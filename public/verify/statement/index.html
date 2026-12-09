@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light" />
+    <!-- The deployment's CSP header restricts HTTPS connections to the ledger and reviewed issuer domains. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Verify an issued file | SignuDoc Issuance</title>
+    <meta
+      name="description"
+      content="Check whether an issued PDF, JPEG or PNG matches the signed receipt. See available issuer evidence and issuance status."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#file">Skip to file selection</a>
+    <header class="masthead">
+      <div class="page-width masthead-inner">
+        <a
+          class="brand"
+          id="issuance-home"
+          href="https://signudoc-issuance-sandbox.vercel.app/"
+        >
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19">
+              <path d="M4 16c3 0 4-8 7-8s2 7 5 7 2-3 4-3" />
+            </svg>
+          </span>
+          SignuDoc Issuance
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="masthead-label" id="issuance-network">Dual Sandbox</span>
+        <nav aria-label="SignuDoc links" class="masthead-nav">
+          <a
+            id="issuance-docs"
+            href="https://icbmatrix-signudoc-sandbox.vercel.app/docs"
+          >
+            Documentation
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <div class="intro">
+        <a class="back-link" href="/verify">Other verification options</a>
+        <h1>Verify an issued document or image</h1>
+        <p id="intro-copy">
+          Check whether your file matches the issued copy. See available
+          evidence about the issuer and whether the issuer replaced or withdrew
+          it.
+        </p>
+      </div>
+
+      <div class="workspace">
+        <section class="check-panel" aria-labelledby="check-heading">
+          <div class="check-content">
+            <h2 id="check-heading">Choose the file you received</h2>
+            <p class="body-copy">
+              PDF, JPEG or PNG, up to 20 MiB. For an image or a PDF without an
+              embedded reference, open the issuer’s verification link first.
+            </p>
+            <label class="file-button">
+              <span aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19">
+                  <path
+                    d="M3 8V6a2 2 0 0 1 2-2h4l2 3h7a2 2 0 0 1 2 2v1M5 10h15a1 1 0 0 1 1 1.2l-1.4 7a2 2 0 0 1-2 1.6H5.2a2 2 0 0 1-2-1.7l-1.1-6A1.8 1.8 0 0 1 4 10Z"
+                  />
+                </svg>
+                Choose a file
+              </span>
+              <input
+                type="file"
+                id="file"
+                accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png"
+                aria-label="Choose a file"
+              />
+            </label>
+            <p class="notice" id="shared-reference" hidden></p>
+            <p class="privacy">
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                aria-hidden="true"
+              >
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+              </svg>
+              Your file and its fingerprint stay on this device. The checker
+              looks up the receipt. No sign-in needed.
+            </p>
+            <noscript
+              ><p class="notice">
+                Turn on JavaScript to check a file on this device.
+              </p></noscript
+            >
+          </div>
+
+          <div
+            id="announcement"
+            class="visually-hidden"
+            role="status"
+            aria-atomic="true"
+          ></div>
+          <section
+            class="result"
+            id="result"
+            aria-labelledby="result-title"
+            hidden
+          >
+            <span
+              class="result-icon"
+              id="result-icon"
+              aria-hidden="true"
+            ></span>
+            <div class="result-content">
+              <h3 id="result-title"></h3>
+              <p id="result-message"></p>
+              <p class="result-file" id="result-file" hidden></p>
+              <a class="demo-compare" id="demo-compare" hidden></a>
+              <details class="evidence" id="result-details" hidden>
+                <summary>Receipt and public record details</summary>
+                <dl class="result-details">
+                  <div>
+                    <dt>Linked receipt signatures</dt>
+                    <dd id="result-signature"></dd>
+                  </div>
+                  <div>
+                    <dt>Dual issuance record</dt>
+                    <dd id="result-dual-record"></dd>
+                  </div>
+                  <div>
+                    <dt>Issuer named on the linked receipt</dt>
+                    <dd id="result-issuer"></dd>
+                  </div>
+                  <div>
+                    <dt>Issuance purpose</dt>
+                    <dd id="result-type"></dd>
+                  </div>
+                  <div>
+                    <dt>Verification reference</dt>
+                    <dd id="result-reference"></dd>
+                  </div>
+                  <div>
+                    <dt>Dual publisher</dt>
+                    <dd id="result-publisher"></dd>
+                  </div>
+                </dl>
+              </details>
+              <details class="evidence" id="demo-fingerprints" hidden>
+                <summary>Compare SHA-256 fingerprints</summary>
+                <dl class="fingerprints">
+                  <dt>Selected PDF</dt>
+                  <dd><code id="demo-file-fingerprint"></code></dd>
+                  <dt>Issued PDF (from the signed receipt)</dt>
+                  <dd><code id="demo-receipt-fingerprint"></code></dd>
+                </dl>
+              </details>
+              <details class="evidence" id="evidence" hidden>
+                <summary>View issuance evidence</summary>
+                <div class="evidence-links">
+                  <a
+                    id="evidence-object"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                    >View record in Dual Explorer<span class="visually-hidden"
+                      >, opens in a new tab</span
+                    ></a
+                  >
+                  <a
+                    id="evidence-action"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                    >Issuance log (JSON)<span class="visually-hidden"
+                      >, opens in a new tab</span
+                    ></a
+                  >
+                </div>
+              </details>
+            </div>
+          </section>
+          <section
+            class="issuer-identity"
+            id="document-status"
+            aria-labelledby="lifecycle-heading"
+            hidden
+          >
+            <div class="identity-heading">
+              <h3 id="lifecycle-heading">Version status</h3>
+              <p class="identity-status" id="lifecycle-label"></p>
+            </div>
+            <p id="lifecycle-message"></p>
+            <a
+              id="lifecycle-replacement"
+              class="identity-authorisation"
+              hidden
+            ></a>
+          </section>
+          <section
+            class="issuer-identity"
+            id="issuer-identity"
+            aria-labelledby="identity-heading"
+            hidden
+          >
+            <div class="identity-heading">
+              <h3 id="identity-heading">Organisation identity</h3>
+              <p class="identity-status" id="identity-status"></p>
+            </div>
+            <p id="identity-message"></p>
+            <dl class="identity-details">
+              <div hidden>
+                <dt>Organisation</dt>
+                <dd id="identity-name"></dd>
+              </div>
+              <div hidden>
+                <dt>Dual issuing account</dt>
+                <dd id="identity-wallet"></dd>
+              </div>
+              <div hidden>
+                <dt id="identity-domain-label">Official domain</dt>
+                <dd>
+                  <a
+                    id="identity-domain"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                  >
+                    <span class="link-label"></span
+                    ><span class="visually-hidden">, opens in a new tab</span>
+                  </a>
+                </dd>
+              </div>
+              <div hidden>
+                <dt>Registry</dt>
+                <dd>
+                  <a
+                    id="identity-registry"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                  >
+                    <span class="link-label"></span
+                    ><span class="visually-hidden">, opens in a new tab</span>
+                  </a>
+                </dd>
+              </div>
+              <div hidden>
+                <dt>Authorisation expiry</dt>
+                <dd id="identity-expiry"></dd>
+              </div>
+            </dl>
+            <a
+              class="identity-authorisation"
+              id="identity-authorisation"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <span class="link-label"></span
+              ><span class="visually-hidden">, opens in a new tab</span>
+            </a>
+          </section>
+        </section>
+
+        <aside class="samples" id="examples" aria-labelledby="samples-heading">
+          <h2 id="samples-heading">Try an example</h2>
+          <div class="sample-group">
+            <h3>Fictional archive inventory</h3>
+            <p class="body-copy">
+              Verify two copies against the same signed receipt on Dual.
+            </p>
+            <ul class="sample-list">
+              <li class="sample demo-sample">
+                <div class="sample-info">
+                  <h4>Issued original</h4>
+                  <p>Paperbark Room <strong>12 boxes</strong></p>
+                </div>
+                <a
+                  class="download"
+                  id="demo-original-download"
+                  href="./samples/sandbox-inventory-original.pdf"
+                  download="inventory-original.pdf"
+                  aria-label="Download original inventory PDF"
+                  title="Download original inventory PDF"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 3v12m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                    />
+                  </svg>
+                </a>
+                <a class="sample-button" href="?demo=original"
+                  >Verify original PDF</a
+                >
+              </li>
+              <li class="sample demo-sample">
+                <div class="sample-info">
+                  <h4>Altered copy</h4>
+                  <p>Paperbark Room <strong>21 boxes</strong></p>
+                </div>
+                <a
+                  class="download"
+                  id="demo-altered-download"
+                  href="./samples/sandbox-inventory-altered.pdf"
+                  download="inventory-altered.pdf"
+                  aria-label="Download altered inventory PDF"
+                  title="Download altered inventory PDF"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 3v12m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                    />
+                  </svg>
+                </a>
+                <a class="sample-button" href="?demo=altered"
+                  >Verify altered PDF</a
+                >
+              </li>
+            </ul>
+          </div>
+          <details class="more-examples">
+            <summary>Invoice and bank statement examples</summary>
+            <div class="sample-group" id="document-samples" hidden>
+              <h3>Invoice examples</h3>
+              <ul class="sample-list" id="document-sample-list"></ul>
+              <template id="document-sample">
+                <li class="sample">
+                  <span class="sample-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path
+                        d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6m-12 4h8m-8 4h7"
+                      />
+                    </svg>
+                  </span>
+                  <div class="sample-info"><h4></h4></div>
+                  <a class="download">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="19"
+                      height="19"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 3v12m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                      />
+                    </svg>
+                  </a>
+                  <button class="sample-button" type="button">
+                    <span class="sample-action-label"></span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </li>
+              </template>
+            </div>
+            <div class="sample-group">
+              <h3>Bank statements</h3>
+              <p class="body-copy">
+                Compare two statements from Wattle Creek Demo Bank, a fictional
+                issuer.
+              </p>
+              <ul class="sample-list">
+                <li class="sample">
+                  <span class="sample-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path
+                        d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6m-12 4h8m-8 4h7"
+                      />
+                    </svg>
+                  </span>
+                  <div class="sample-info">
+                    <h4>Original statement</h4>
+                    <p>Closing balance <strong>A$8,200.00</strong></p>
+                  </div>
+                  <a
+                    class="download"
+                    id="original-download"
+                    href="./samples/original.pdf"
+                    download="wattle-creek-statement-original.pdf"
+                    aria-label="Download original statement PDF"
+                    title="Download original PDF"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="19"
+                      height="19"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 3v12m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                      />
+                    </svg>
+                  </a>
+                  <button
+                    class="sample-button"
+                    id="try-original"
+                    type="button"
+                    hidden
+                  >
+                    Try original <span aria-hidden="true">→</span>
+                  </button>
+                </li>
+                <li class="sample">
+                  <span class="sample-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path
+                        d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6m-12 4h8m-8 4h7"
+                      />
+                    </svg>
+                  </span>
+                  <div class="sample-info">
+                    <h4>Changed copy</h4>
+                    <p>Closing balance <strong>A$82,000.00</strong></p>
+                  </div>
+                  <a
+                    class="download"
+                    id="changed-download"
+                    href="./samples/changed.pdf"
+                    download="wattle-creek-statement-changed.pdf"
+                    aria-label="Download changed statement PDF"
+                    title="Download changed PDF"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="19"
+                      height="19"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 3v12m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                      />
+                    </svg>
+                  </a>
+                  <button
+                    class="sample-button"
+                    id="try-changed"
+                    type="button"
+                    hidden
+                  >
+                    Try changed copy <span aria-hidden="true">→</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </details>
+        </aside>
+      </div>
+
+      <footer class="scope">
+        <h2>What the check confirms</h2>
+        <p>
+          Your browser compares the file’s SHA-256 fingerprint with the issuer’s
+          signed receipt and checks the receipt against the public issuance
+          record on Dual. A match confirms the file is byte-for-byte identical
+          to the registered version. New issuance receipts use NIST FIPS 204
+          ML-DSA-65 (post-quantum) alongside ECDSA P-256.
+        </p>
+        <p>
+          Confirm grades, image provenance, ownership, licence terms and other
+          claims with the issuer or their official records.
+        </p>
+        <p>
+          Organisation identity requires separate evidence linking a registered
+          organisation, its official domain and its authorised issuing
+          credentials.
+          <span id="example-note"
+            >The examples on this page use demonstration issuers.</span
+          >
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

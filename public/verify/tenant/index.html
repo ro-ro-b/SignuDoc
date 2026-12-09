@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api-sandbox.dual.network https://api.dual.network; base-uri 'none'; form-action 'none'"
+    />
+    <title>Verify a signed agreement · SignuDoc</title>
+    <meta
+      name="description"
+      content="Check the seal on your PDF and compare it with the sender’s public completion record on Dual. Your file stays on your device."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="/verify/tenant" />
+    <link rel="stylesheet" href="/verify/tenant/styles.css" />
+    <script type="module" src="/verify/tenant/brand.js"></script>
+    <script type="module" src="/verify/tenant/app.js"></script>
+    <link rel="stylesheet" href="/brand/dual-wordmark.css" />
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to file selection</a>
+
+    <header class="masthead">
+      <div class="page-width masthead-inner">
+        <a class="brand" id="brand" aria-label="SignuDoc" href="/">
+          <span class="brand-mark" id="brand-mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              width="16"
+              height="16"
+            >
+              <path d="M4 16c3 0 4-8 7-8s2 7 5 7 2-3 4-3" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="wordmark" id="brand-name">SignuDoc</span>
+            <span class="brand-network" id="brand-network" hidden></span>
+          </span>
+        </a>
+        <a class="header-link" href="/verify">
+          Other verification options
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path d="M4 10h11m-4-4 4 4-4 4" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <div class="intro">
+        <h1>Verify a signed agreement</h1>
+        <p>
+          Use the verification site named by the sender and choose your .signudoc bundle. If you received separate
+          files, choose the sealed PDF and add its holder receipt. The checker
+          verifies the PDF seal and looks up the completed agreement on Dual.
+        </p>
+      </div>
+
+      <div class="workspace">
+        <section
+          class="panel workbench"
+          id="bench"
+          aria-labelledby="file-heading"
+        >
+          <div class="card-heading">
+            <h2 id="file-heading">Your verification files</h2>
+            <div class="ref" id="ref" hidden>
+              <span>Agreement reference</span>
+              <code id="ref-value"></code>
+            </div>
+          </div>
+
+          <div id="sheet" class="dropzone">
+            <div class="drop-prompt" id="sheet-empty">
+              <svg
+                class="document-art"
+                width="72"
+                height="74"
+                viewBox="0 0 72 74"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="document-back"
+                  d="m21 11 29 3.5 8.2 11-4.4 37a3 3 0 0 1-3.4 2.7l-33.1-4A3 3 0 0 1 14.7 58l5.2-44.2A3 3 0 0 1 23.3 11Z"
+                />
+                <path
+                  class="document-front"
+                  d="M18 8h24l12 12v38a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z"
+                />
+                <path class="document-fold" d="M42 8v9a3 3 0 0 0 3 3h9" />
+                <path class="document-line" d="M23 26h16m-16 7h22" />
+                <path
+                  class="document-signature"
+                  d="M23 48c3.5 0 4.7-9 8-9s2 8 5.5 8 2.6-3.4 5.5-3.4"
+                />
+              </svg>
+              <p class="drop-title">Drop your PDF or verification bundle here</p>
+              <p class="drop-hint">PDFs up to 64 MiB</p>
+            </div>
+            <div class="selected-file" id="sheet-file" hidden>
+              <svg
+                viewBox="0 0 24 24"
+                width="25"
+                height="25"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"
+                />
+              </svg>
+              <div>
+                <p id="file-name"></p>
+                <p class="drop-hint" id="file-size"></p>
+              </div>
+            </div>
+            <input
+              type="file"
+              id="file"
+              accept="application/pdf,.pdf,.signudoc"
+              aria-label="Choose a PDF or verification bundle"
+              hidden
+            />
+            <button
+              class="button button-primary"
+              id="choose"
+              type="button"
+              disabled
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8V6a2 2 0 0 1 2-2h4l2 3h7a2 2 0 0 1 2 2v1M5 10h15a1 1 0 0 1 1 1.2l-1.4 7a2 2 0 0 1-2 1.6H5.2a2 2 0 0 1-2-1.7l-1.1-6A1.8 1.8 0 0 1 4 10Z"
+                />
+              </svg>
+              <span id="choose-label">Choose a PDF or bundle</span>
+            </button>
+            <p class="receipt-choice">
+              <button class="text-button" id="choose-receipt" type="button">
+                Add a holder receipt
+              </button>
+              <span id="receipt-name">For private agreements without a bundle</span>
+              <button class="text-button" id="remove-receipt" type="button" hidden>Remove receipt</button>
+            </p>
+            <input
+              type="file"
+              id="receipt"
+              accept="application/json,.json"
+              aria-label="Choose a holder receipt"
+              hidden
+            />
+          </div>
+
+          <details class="scope" id="independent-check" hidden>
+            <summary>Check with a trusted receipt fingerprint</summary>
+            <p>Use the receipt file’s SHA-256 obtained separately from the sender, for example by phone or from their authenticated workspace. This lets another SignuDoc installation check the receipt directly against Dual.</p>
+            <label for="trusted-receipt">Trusted receipt SHA-256</label>
+            <input id="trusted-receipt" type="text" size="24" maxlength="64" autocomplete="off" spellcheck="false" />
+            <button id="apply-receipt-pin" class="button secondary" type="button">Check with this fingerprint</button>
+          </details>
+
+          <noscript
+            ><p class="notice">
+              Turn on JavaScript to check the seal on this device.
+            </p></noscript
+          >
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+
+          <section class="result" id="result" aria-labelledby="verdict" hidden>
+            <div class="verdict" id="verdict-box">
+              <span
+                class="verdict-mark"
+                id="verdict-mark"
+                aria-hidden="true"
+              ></span>
+              <div>
+                <h3 id="verdict" tabindex="-1"></h3>
+                <ul
+                  class="checks"
+                  id="verification-checks"
+                  aria-label="Verification checks"
+                  hidden
+                ></ul>
+                <div class="version-status" id="version-status" aria-live="polite" hidden>
+                  <strong id="version-title"></strong>
+                  <p id="version-note"></p>
+                  <a id="later-version" hidden></a>
+                </div>
+                <p id="verdict-summary"></p>
+                <a id="previous-version" hidden></a>
+                <button
+                  class="button secondary"
+                  id="recheck"
+                  type="button"
+                  hidden
+                >
+                  Check again
+                </button>
+                <a id="reset-reference" href="/verify/tenant" hidden
+                  >Check a PDF without this link</a
+                >
+              </div>
+            </div>
+
+            <a id="open-pdf" target="_blank" rel="noopener noreferrer" hidden>Open verified PDF</a>
+            <details id="seal-details" hidden>
+              <summary>PDF fingerprint and seal</summary>
+              <div class="detail-body">
+                <p class="fine-label">File fingerprint (SHA-256)</p>
+                <code class="digest" id="file-sha256"></code>
+                <ul class="checks" id="seal-checks"></ul>
+              </div>
+            </details>
+            <details id="dual-details" hidden>
+              <summary>Public record details</summary>
+              <div class="detail-body">
+                <p class="detail-intro" id="dual-about"></p>
+                <ul class="checks" id="dual-checks"></ul>
+              </div>
+            </details>
+          </section>
+        </section>
+
+        <aside class="panel explainer" aria-labelledby="about-heading">
+          <h2 id="about-heading">What gets checked</h2>
+          <div class="explanation">
+            <span class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19">
+                <path
+                  d="m12 3 8 3v5c0 4.5-3.4 7.8-8 10-4.6-2.2-8-5.5-8-10V6Zm-3.5 8.5 2.5 2.5 4.5-4.5"
+                />
+              </svg>
+            </span>
+            <div>
+              <h3>The PDF seal</h3>
+              <p>
+                Your browser checks that the digital seal covers the entire file
+                and that the signed bytes match.
+              </p>
+            </div>
+          </div>
+          <div class="explanation">
+            <span class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19">
+                <path
+                  d="m10 13.5 4-4m-5 6-1.5 1.6a3.2 3.2 0 0 1-4.6-4.5L7 8.6a3.2 3.2 0 0 1 4.6 0m.8 6.8a3.2 3.2 0 0 0 4.6 0l4.1-4a3.2 3.2 0 0 0-4.6-4.5L15 8.5"
+                />
+              </svg>
+            </span>
+            <div>
+              <h3>The public record</h3>
+              <p>
+                Your browser reads the sender’s record directly from <span class="dual-wordmark">Dual</span>
+                and compares it with your PDF.
+              </p>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="2.5" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+            </svg>
+            <p>Your PDF stays on this device.</p>
+          </div>
+          <div class="privacy-note">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 3v18m-7-9h14" />
+            </svg>
+            <p>A verification bundle contains the sealed PDF and its holder receipt. For a private agreement with separate files, add the holder receipt before choosing the PDF. SignuDoc uses the receipt fingerprint and public object ID to confirm the receipt. The receipt stays on this device.</p>
+          </div>
+          <details class="scope">
+            <summary>What the record can tell you</summary>
+            <p>The seal identifies the file the issuer completed. An email-code signature records access to the invited mailbox. It cannot establish a person’s authority to sign for a company or which pages they read.</p>
+            <p>
+              The public record contains fingerprints and the account behind
+              each action. Signer names and the contents of the agreement stay
+              private.
+            </p>
+            <p>
+              The account supplied its organization ID. This site checked the
+              account’s membership when it recorded the agreement. Use the
+              identifiers in the result to look up the public record yourself.
+            </p>
+          </details>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="page-width footer">
+      <span id="copyright">© SignuDoc</span>
+      <nav aria-label="Footer" id="footer-links">
+        <a href="/signer-privacy">Privacy</a>
+        <a href="/electronic-signatures">E-signatures</a>
+      </nav>
+      <a
+        id="powered-by"
+        href="https://github.com/NYLLON-SOFTWARE/SignuDoc"
+        rel="noreferrer"
+        target="_blank"
+        hidden
+        >Powered by SignuDoc</a
+      >
+    </footer>
+  </body>
+</html>

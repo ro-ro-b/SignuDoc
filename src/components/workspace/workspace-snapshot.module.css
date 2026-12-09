@@ -1,0 +1,175 @@
+.card {
+  min-width: 0;
+  align-self: start;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--paper);
+}
+
+.balancePanel {
+  --fg: #fff;
+  --secondary: #deddf3;
+  padding: 1.15rem 1.25rem 1.25rem;
+  border-radius: calc(1.1rem - 1px) calc(1.1rem - 1px) 0 0;
+  color: var(--fg);
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgb(var(--accent-rgb) / 0.32),
+      transparent 70%
+    ),
+    #25243b;
+}
+
+.balancePanel[data-network="sandbox"] {
+  --fg: #382d20;
+  --secondary: #584632;
+  --balance-divider: #c4ac8a;
+  background: #edddc4;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.heading h2,
+.activityHeading h3 {
+  font-size: 0.94rem;
+  line-height: 1.35;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.heading > svg {
+  flex: none;
+  color: var(--secondary);
+}
+
+.workspaceName {
+  margin-top: 0.2rem;
+  color: var(--secondary);
+  font-size: 0.8125rem;
+}
+
+.balance {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--balance-divider, rgb(255 255 255 / 0.2));
+}
+
+.card dt,
+.availability {
+  color: var(--secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.card dt {
+  font-weight: 650;
+}
+.balance dd {
+  margin-top: 0.35rem;
+}
+.balance dd > span {
+  max-width: 100%;
+  font-size: clamp(1.9rem, 12cqi, 2.65rem);
+  line-height: 1.05;
+}
+
+.balance dd > span > span:last-child {
+  font-size: 0.8125rem;
+}
+.body {
+  padding: 1rem 1.25rem;
+}
+
+.faucet,
+.created,
+.activityHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.faucet {
+  align-items: center;
+}
+.faucet dl {
+  min-width: 0;
+  max-width: 100%;
+}
+.faucet dd {
+  margin-top: 0.15rem;
+}
+.faucet dd > span {
+  max-width: 100%;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 2.25rem;
+  border-radius: 0.25rem;
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+}
+.link svg {
+  flex: none;
+}
+
+.created {
+  margin: 0.8rem 0 0.45rem;
+  padding: 0.8rem 0;
+  border-block: 1px solid var(--border);
+}
+
+.created dd {
+  min-width: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.activityHeading h3 {
+  font-size: 0.875rem;
+}
+.notice {
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.actions > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  padding: 0.55rem 0;
+}
+
+.actions > li + li {
+  border-top: 1px solid var(--border);
+}
+.actions > li > div {
+  text-align: start;
+}
+.actions > li > div > span {
+  max-width: 100%;
+}
+.readAt {
+  margin-top: 0.75rem;
+}

@@ -1,0 +1,152 @@
+# Local installation with the production build of all three apps.
+# Front doors and the inbox are published only to the host's IPv4 loopback.
+x-image: &signudoc-image
+  image: ${COMPOSE_PROJECT_NAME}-signudoc:local
+  pull_policy: never
+
+x-app: &signudoc-app
+  <<: *signudoc-image
+  init: true
+  command:
+    [
+      "sh",
+      "scripts/local-install/with-keys.sh",
+      "node",
+      "scripts/local-install/serve.mjs",
+    ]
+  env_file:
+    - path: .env.compose.local
+      required: false
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  volumes:
+    - app-keys:/run/signudoc/keys:ro
+    - files:/var/lib/signudoc/files
+    - outbox:/var/lib/signudoc/outbox
+  healthcheck:
+    test: ["CMD", "node", "scripts/local-install/healthcheck.mjs"]
+    interval: 5s
+    timeout: 4s
+    retries: 20
+  environment: &signudoc-env
+    SIGNUDOC_LOCAL_INSTALL: "1"
+    DUAL_WORKSPACE_NETWORK: sandbox
+    SIGNUDOC_ISSUANCE_URL: http://localhost:3000
+    SIGNUDOC_AGREEMENTS_URL: http://localhost:3001
+    SIGNUDOC_AGENTS_URL: http://localhost:3002
+    SIGNUDOC_LOCAL_INBOX_URL: http://localhost:3003
+    STORAGE_DRIVER: local
+    STORAGE_LOCAL_DIR: /var/lib/signudoc/files
+    EMAIL_CAPTURE_DIR: /var/lib/signudoc/outbox
+
+services:
+  keys:
+    <<: *signudoc-image
+    user: "0:0"
+    command: ["node", "scripts/local-install/keys.mjs"]
+    volumes:
+      - app-keys:/run/signudoc/keys
+      - database-key:/run/signudoc/database
+      - agreement-worker-key:/run/signudoc/agreement-worker
+
+  db:
+    image: postgres:17-bookworm
+    depends_on:
+      keys:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_USER: signudoc
+      POSTGRES_DB: signudoc
+      POSTGRES_PASSWORD_FILE: /run/signudoc/database/password
+    volumes:
+      - database-key:/run/signudoc/database:ro
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "signudoc",
+          "-d",
+          "signudoc",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *signudoc-image
+    build: .
+    command:
+      [
+        "sh",
+        "scripts/local-install/with-keys.sh",
+        "node",
+        "scripts/local-install/migrate.mjs",
+      ]
+    environment:
+      <<: *signudoc-env
+      APP_URL: http://localhost:3001
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - app-keys:/run/signudoc/keys:ro
+
+  issuance:
+    <<: *signudoc-app
+    environment:
+      <<: *signudoc-env
+      APP_URL: http://localhost:3000
+      SIGNUDOC_APP: issuance
+    ports: ["127.0.0.1:3000:3000"]
+
+  agreements:
+    <<: *signudoc-app
+    environment:
+      <<: *signudoc-env
+      APP_URL: http://localhost:3001
+      SIGNUDOC_APP: agreements
+      SIGNUDOC_LOCAL_AGREEMENT_WORKER: "1"
+    volumes:
+      - app-keys:/run/signudoc/keys:ro
+      - agreement-worker-key:/run/signudoc/agreement-worker:ro
+      - files:/var/lib/signudoc/files
+      - outbox:/var/lib/signudoc/outbox
+    ports: ["127.0.0.1:3001:3001"]
+
+  agents:
+    <<: *signudoc-app
+    environment:
+      <<: *signudoc-env
+      APP_URL: http://localhost:3002
+      SIGNUDOC_APP: agents
+    ports: ["127.0.0.1:3002:3002"]
+
+  inbox:
+    <<: *signudoc-image
+    init: true
+    command: ["node", "scripts/local-install/inbox.mjs"]
+    environment:
+      <<: *signudoc-env
+      APP_URL: http://localhost:3003
+    volumes:
+      - outbox:/var/lib/signudoc/outbox:ro
+    ports: ["127.0.0.1:3003:3003"]
+    healthcheck:
+      test: ["CMD", "node", "scripts/local-install/healthcheck.mjs"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+volumes:
+  app-keys:
+  database-key:
+  agreement-worker-key:
+  database:
+  files:
+  outbox:

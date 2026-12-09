@@ -1,0 +1,14 @@
+{
+  "documents": [
+    {
+      "documentType": "invoice",
+      "file": "invoice.pdf",
+      "label": "Original invoice"
+    },
+    {
+      "documentType": "invoice",
+      "file": "invoice-changed.pdf",
+      "label": "Changed invoice"
+    }
+  ]
+}

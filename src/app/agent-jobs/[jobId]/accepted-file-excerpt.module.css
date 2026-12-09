@@ -1,0 +1,17 @@
+.passage {
+  margin-block: 0.75rem 1rem;
+  max-inline-size: 65ch;
+}
+
+.passage .source {
+  margin: 0 0 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.passage blockquote {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

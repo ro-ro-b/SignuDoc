@@ -1,0 +1,62 @@
+name: Local installer
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    name: Clean Compose install
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - name: Clone public source anonymously
+        if: github.event_name == 'push' && !github.event.repository.private
+        env:
+          GIT_CONFIG_NOSYSTEM: "1"
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_ASKPASS: /bin/false
+        run: |
+          git -c credential.helper= clone "https://github.com/${GITHUB_REPOSITORY}.git" .
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e .env
+          test ! -d node_modules
+      - uses: actions/checkout@v6
+        if: github.event_name != 'push' || github.event.repository.private
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Build and start all three apps
+        run: |
+          docker compose up --build > "$RUNNER_TEMP/signudoc-compose.log" 2>&1 &
+          startup=$!
+          for attempt in $(seq 1 150); do
+            if ! kill -0 "$startup" 2>/dev/null; then
+              sed -E 's/(Setup token: ).*/\1[redacted]/' "$RUNNER_TEMP/signudoc-compose.log" | tail -80
+              exit 1
+            fi
+            if [ "$(docker compose ps --status running --format '{{.Health}}' | awk '$0 == "healthy"' | wc -l)" -ge 5 ]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          docker compose ps --all
+          exit 1
+      - name: Check startup and durable readback
+        run: node scripts/local-install/smoke.mjs
+      - name: Print container status on failure
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color db agreements issuance agents inbox
+          docker compose logs --no-color keys migrate | sed -E 's/(Setup token: ).*/\1[redacted]/'
+      - name: Remove test installation
+        if: always()
+        run: docker compose down --volumes

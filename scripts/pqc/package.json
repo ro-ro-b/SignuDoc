@@ -1,0 +1,12 @@
+{
+  "name": "signudoc-public-pqc-verifier-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@noble/post-quantum": "0.7.1",
+    "esbuild": "0.27.0"
+  }
+}
