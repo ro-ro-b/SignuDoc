@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { createHash, randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
@@ -14,11 +15,16 @@ const inbox = "http://localhost:3003";
 const resource = "/api/mcp/connect";
 const metadata = "/.well-known/oauth-protected-resource" + resource;
 
-function compose(...args) {
-  return execFileSync("docker", ["compose", ...args], {
+const execute = promisify(execFile);
+
+// Keep the event loop running while Docker replaces containers so HTTP
+// clients observe the previous server closing its connections.
+async function compose(...args) {
+  const { stdout } = await execute("docker", ["compose", ...args], {
     encoding: "utf8",
     timeout: 240_000,
-  }).trim();
+  });
+  return stdout.trim();
 }
 
 async function request(address, status, options = {}) {
@@ -26,6 +32,7 @@ async function request(address, status, options = {}) {
     redirect: "manual",
     signal: AbortSignal.timeout(20_000),
     ...options,
+    headers: { ...options.headers, connection: "close" },
   });
   assert.equal(
     response.status,
@@ -81,7 +88,7 @@ const outsideWorker = await fetch(agreement + settlementPath, {
   signal: AbortSignal.timeout(10_000),
 });
 assert.ok([401, 404].includes(outsideWorker.status));
-compose(
+await compose(
   "exec", "-T", "agreements", "node", "--input-type=module", "--eval",
   `
     import assert from "node:assert/strict";
@@ -97,7 +104,7 @@ compose(
   `,
 );
 
-const setupToken = compose(
+const setupToken = await compose(
   "exec",
   "-T",
   "agreements",
@@ -106,7 +113,7 @@ const setupToken = compose(
 );
 assert.match(setupToken, /^[a-f0-9]{64}$/);
 assert.ok(
-  compose("logs", "--no-color", "migrate").includes(agreement + "/setup"),
+  (await compose("logs", "--no-color", "migrate")).includes(agreement + "/setup"),
 );
 assert.match(
   await (await request(agreement + "/setup", 200)).text(),
@@ -181,7 +188,7 @@ const draft = await request(agreement + "/api/envelopes", 201, {
 });
 const { envelopeId } = await draft.json();
 assert.match(envelopeId, /^[a-f0-9-]{36}$/);
-const storageKey = compose(
+const storageKey = await compose(
   "exec",
   "-T",
   "db",
@@ -194,7 +201,7 @@ const storageKey = compose(
 assert.ok(storageKey && !storageKey.includes(".."));
 const fixtureHash = createHash("sha256").update(fixture).digest("hex");
 for (const app of Object.keys(origins)) {
-  const stored = compose(
+  const stored = await compose(
     "exec",
     "-T",
     app,
@@ -206,14 +213,14 @@ for (const app of Object.keys(origins)) {
 
 // Recreate the installation from the existing volumes. A cookie from the
 // original server must still open the exact document after container recreation.
-compose("down");
-compose("up", "--wait", "--wait-timeout", "150");
+await compose("down");
+await compose("up", "--wait", "--wait-timeout", "150");
 assert.equal(
-  compose("exec", "-T", "agreements", "cat", "/run/signudoc/keys/setup-token"),
+  await compose("exec", "-T", "agreements", "cat", "/run/signudoc/keys/setup-token"),
   setupToken,
 );
 assert.match(
-  compose("logs", "--no-color", "migrate"),
+  await compose("logs", "--no-color", "migrate"),
   /Applied 0 of \d+ migrations\./,
 );
 const readback = await request(
