@@ -51,6 +51,7 @@ export function MainnetFunding({
   const [validation, setValidation] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [quote, setQuote] = useState<CardFundingQuote | null>(null);
+  const quotedCredit = quote ? displayAmount(quote.dualAmountWei) : null;
   const [submitting, setSubmitting] = useState(false);
   const requestInFlight = useRef(false);
   const reviewHeading = useRef<HTMLHeadingElement>(null);
@@ -257,7 +258,7 @@ export function MainnetFunding({
             </p>
           )}
 
-          {quote ? (
+          {quote && quotedCredit ? (
             <div className="space-y-4">
               <h3 className="font-bold" ref={reviewHeading} tabIndex={-1}>
                 Review your top-up
@@ -278,10 +279,11 @@ export function MainnetFunding({
                 <dt className="text-(--secondary)">You receive</dt>
                 <dd className="text-right font-semibold">
                   <Amount
-                    amount={displayAmount(quote.dualAmountWei)}
+                    amount={quotedCredit}
                     currency="Dual"
                     size="sm"
                   />
+                  <BaseUnits amount={quotedCredit} />
                 </dd>
                 <dt className="text-(--secondary)">Quote expires</dt>
                 <dd className="text-right font-semibold">

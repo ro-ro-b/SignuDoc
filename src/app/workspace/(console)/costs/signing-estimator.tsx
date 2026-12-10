@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { DualWordmark } from "@/components/layout/dual-wordmark";
+import { formatDecimalAmount } from "@/lib/dual-workspace/amount";
 import type { SigningEstimates } from "@/lib/dual-workspace/signing-costs";
 import styles from "./costs.module.css";
 
@@ -32,7 +33,7 @@ export default function SigningEstimator({
       </div>
       <div aria-live="polite" aria-atomic="true">
         <p className={styles.costTotal}>
-          US${cost.usd} <span>estimated network cost</span>
+          US${formatDecimalAmount(cost.usd)} <span>estimated network cost</span>
         </p>
         <p>
           About {cost.tokens} <DualWordmark /> for {signers + 2} records.
@@ -40,17 +41,17 @@ export default function SigningEstimator({
         <dl className={styles.costLines}>
           <div>
             <dt>Issue the agreement</dt>
-            <dd>US${cost.issueUsd}</dd>
+            <dd>US${formatDecimalAmount(cost.issueUsd)}</dd>
           </div>
           <div>
             <dt>
               Record {signers === 1 ? "one signature" : `${signers} signatures`}
             </dt>
-            <dd>US${cost.signaturesUsd}</dd>
+            <dd>US${formatDecimalAmount(cost.signaturesUsd)}</dd>
           </div>
           <div>
             <dt>Seal the final PDF</dt>
-            <dd>US${cost.sealUsd}</dd>
+            <dd>US${formatDecimalAmount(cost.sealUsd)}</dd>
           </div>
         </dl>
       </div>

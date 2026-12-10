@@ -122,12 +122,8 @@ export function Amount({
   amount,
   size = "md",
   currency,
-  rounding,
-  fixedDecimals,
 }: {
   currency?: string;
-  fixedDecimals?: boolean;
-  rounding?: "nearest" | "up";
   amount: DisplayAmountLike;
   size?: "lg" | "md" | "sm";
 }) {
@@ -141,8 +137,8 @@ export function Amount({
         size === "sm" && "text-sm font-bold tracking-normal",
       )}
     >
-      <span className="break-all" title={rounding ? amount.display : undefined}>
-        {rounding ? formatRoundedAmount(amount.baseUnits, rounding, fixedDecimals) : amount.display}
+      <span className="break-all" title={amount.display}>
+        {formatRoundedAmount(amount.baseUnits)}
       </span>
       <span
         className={cn(
@@ -162,7 +158,8 @@ export function BaseUnits({ amount }: { amount: DisplayAmountLike }) {
       <summary className="w-fit cursor-pointer rounded-md font-semibold text-(--secondary) underline-offset-4 hover:underline"><DualText>
         Exact value from Dual
       </DualText></summary>
-      <p className="mt-2 leading-5">
+      <p className="mt-2 break-all font-semibold">{amount.display}</p>
+      <p className="leading-5">
         <code className="break-all font-mono text-[0.8125rem] text-(--fg)">
           {amount.baseUnits}
         </code>{" "}<DualText>

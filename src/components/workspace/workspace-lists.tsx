@@ -78,12 +78,7 @@ export function ActionRow({
       {action.fee ? (
         <div className="shrink-0 sm:text-right">
           <span className="sr-only">Fee: </span>
-          <Amount
-            amount={action.fee}
-            rounding={compact ? "up" : "nearest"}
-            fixedDecimals={!compact}
-            size="sm"
-          />
+          <Amount amount={action.fee} size="sm" />
         </div>
       ) : null}
     </li>

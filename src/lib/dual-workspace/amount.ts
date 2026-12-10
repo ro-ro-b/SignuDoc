@@ -45,28 +45,23 @@ export function formatBaseUnits(
   return negative && magnitude !== ZERO ? `-${text}` : text;
 }
 
-/** Format hundredths directly from integer base units, without losing a fractional fee. */
-export function formatRoundedAmount(
-  value: string,
-  rounding: "nearest" | "up",
-  fixedDecimals = false,
-): string {
+/** Round once from the original 18-decimal amount, even above Number.MAX_SAFE_INTEGER. */
+export function formatRoundedAmount(value: string): string {
   if (!isBaseUnits(value)) throw new TypeError("Not an amount in base units.");
   const units = BigInt(value);
+  const magnitude = units < ZERO ? -units : units;
   const step = BigInt(10) ** BigInt(DUAL_DECIMALS - 2);
-  let hundredths = units / step;
-  const remainder = units % step;
-  if (rounding === "up") {
-    if (remainder > ZERO) hundredths += BigInt(1);
-  } else {
-    const halfStep = step / BigInt(2);
-    if (remainder >= halfStep) hundredths += BigInt(1);
-    if (remainder <= -halfStep) hundredths -= BigInt(1);
-  }
-  const rounded = formatBaseUnits(hundredths.toString(), 2);
-  if (!fixedDecimals) return rounded;
-  const [whole, fraction = ""] = rounded.split(".");
-  return whole + "." + fraction.padEnd(2, "0");
+  const cents = (magnitude + step / BigInt(2)) / step;
+  const whole = groupThousands((cents / BigInt(100)).toString());
+  const fraction = (cents % BigInt(100)).toString().padStart(2, "0");
+  return (units < ZERO && cents !== ZERO ? "-" : "") + whole + "." + fraction;
+}
+
+/** Rates and historical examples sometimes arrive as decimal strings instead of base units. */
+export function formatDecimalAmount(value: string): string {
+  if (!/^-?\d+(?:\.\d{1,18})?$/.test(value)) throw new TypeError("Not a decimal amount.");
+  const [whole, fraction = ""] = value.split(".");
+  return formatRoundedAmount(whole + fraction.padEnd(DUAL_DECIMALS, "0"));
 }
 
 export function displayAmount(value: string): DisplayAmount {

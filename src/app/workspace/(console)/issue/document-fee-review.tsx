@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { formatBaseUnits, formatDecimalAmount, formatRoundedAmount, isBaseUnits } from "@/lib/dual-workspace/amount";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,8 +16,8 @@ import { documentApi, documentLabels, type PendingDocument } from "./document-in
 export type DocumentFeeReview = {
   digest: string;
   issuer: string;
-  networkFeeRate: { usdPerAction: string; dualPerAction: string };
-  organizationBalance: { dual: string };
+  networkFeeRate: { usdPerAction: string; baseUnitsPerAction: string };
+  organizationBalance: { baseUnits: string };
 };
 
 export async function reviewMainnetDocumentFees(
@@ -42,8 +43,9 @@ export async function reviewMainnetDocumentFees(
     typeof review.issuer !== "string" || !review.issuer ||
     review.limits?.templates !== 1 || review.limits?.mints !== 1 ||
     typeof review.networkFeeRate?.usdPerAction !== "string" ||
-    typeof review.networkFeeRate?.dualPerAction !== "string" ||
-    typeof review.organizationBalance?.dual !== "string"
+    !/^\d{1,16}(?:\.\d{1,18})?$/.test(review.networkFeeRate.usdPerAction) ||
+    !isBaseUnits(review.networkFeeRate.baseUnitsPerAction) ||
+    !isBaseUnits(review.organizationBalance?.baseUnits)
   ) {
     throw new Error(typeof result?.error === "string" ? result.error : "SignuDoc couldn’t review the Mainnet fee for this file.");
   }
@@ -64,6 +66,9 @@ export function DocumentFeeReviewDialog({
   onAuthorize: () => void;
 }) {
   const [consent, setConsent] = useState(false);
+  const { usdPerAction, baseUnitsPerAction } = review.networkFeeRate;
+  const usd = formatDecimalAmount(usdPerAction);
+  const fee = usd === "0.00" ? "less than US$0.01" : `about US$${usd}`;
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
@@ -81,9 +86,14 @@ export function DocumentFeeReviewDialog({
         </dl>
         <p className="text-sm text-(--secondary)">
           SignuDoc can create one template if needed and mint one receipt.
-          The published network rate is US${review.networkFeeRate.usdPerAction} ({review.networkFeeRate.dualPerAction} Dual) per action.
-          The exact issuance fee is recorded after completion. The organisation has {review.organizationBalance.dual} Dual available.
+          The published network rate is {fee} ({formatRoundedAmount(baseUnitsPerAction)} Dual) per action.
+          The exact issuance fee is recorded after completion. The organisation has {formatRoundedAmount(review.organizationBalance.baseUnits)} Dual available.
         </p>
+        <details className="text-sm">
+          <summary className="cursor-pointer">Exact values from Dual</summary>
+          <p className="mt-2 break-all">Network rate: US${usdPerAction} ({formatBaseUnits(baseUnitsPerAction)} Dual) per action.</p>
+          <p className="break-all">Balance: {formatBaseUnits(review.organizationBalance.baseUnits)} Dual.</p>
+        </details>
         <label className="flex items-start gap-2 text-sm">
           <input className="mt-1" type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
           I authorize the Mainnet fees for this file and purpose.

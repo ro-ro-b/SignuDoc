@@ -6,6 +6,7 @@ import {
   differenceBaseUnits,
   displayAmount,
   formatBaseUnits,
+  formatDecimalAmount,
   formatRoundedAmount,
 } from "./amount.ts";
 
@@ -23,24 +24,26 @@ test("base units are shown exactly, with no rounding and no float", () => {
   assert.equal(formatBaseUnits("-0"), "0");
 });
 
-test("dashboard balances round to hundredths without losing precision", () => {
-  assert.equal(formatRoundedAmount("9800810426410092995657", "nearest"), "9,800.81");
-  assert.equal(formatRoundedAmount("999995000000000000000", "nearest"), "1,000");
-  assert.equal(formatRoundedAmount("-5000000000000000", "nearest"), "-0.01");
-  assert.equal(formatRoundedAmount("1", "nearest"), "0");
-  assert.equal(
-    formatRoundedAmount("9007199254740993123450000000000000", "nearest"),
-    "9,007,199,254,740,993.12",
-  );
+test("workspace balances and settled fees show exactly two decimals", () => {
+  assert.equal(formatRoundedAmount("9573168069590300258486"), "9,573.17");
+  assert.equal(formatRoundedAmount("11294394027524438329"), "11.29");
+  assert.equal(formatRoundedAmount("5525411366876264551"), "5.53");
+  assert.equal(formatRoundedAmount("11300000000000000000"), "11.30");
+  assert.equal(formatRoundedAmount("999995000000000000000"), "1,000.00");
+  assert.equal(formatRoundedAmount("-5000000000000000"), "-0.01");
+  assert.equal(formatRoundedAmount("-1"), "0.00");
+  assert.equal(formatRoundedAmount("0"), "0.00");
+  assert.equal(formatRoundedAmount("9007199254740993123450000000000000"), "9,007,199,254,740,993.12");
 });
 
-test("the Activity page displays settled fees to exactly two decimal places", () => {
-  const fee = (units: string) => formatRoundedAmount(units, "nearest", true);
-  assert.equal(fee("11294394027524438329"), "11.29");
-  assert.equal(fee("5525411366876264551"), "5.53");
-  assert.equal(fee("11300000000000000000"), "11.30");
-  assert.equal(fee("999995000000000000000"), "1,000.00");
-  assert.equal(fee("0"), "0.00");
+test("decimal rate strings round just like balances without floating point", () => {
+  assert.equal(formatDecimalAmount("19.7072"), "19.71");
+  assert.equal(formatDecimalAmount("0.055"), "0.06");
+  assert.equal(formatDecimalAmount("9007199254740993.005"), "9,007,199,254,740,993.01");
+  assert.equal(formatDecimalAmount("-0.0049"), "0.00");
+  for (const value of ["", "1.2.3", "1e21", "0.1234567890123456789"]) {
+    assert.throws(() => formatDecimalAmount(value), TypeError);
+  }
 });
 
 test("anything that is not an integer string is refused", () => {
@@ -75,13 +78,4 @@ test("amounts compare and subtract exactly", () => {
     differenceBaseUnits("10000000000000000000000", "9990000000000000000000"),
     "10000000000000000000",
   );
-});
-
-test("activity fees round up to hundredths from exact base units", () => {
-  assert.equal(formatRoundedAmount("5180139345748401069", "up"), "5.19");
-  assert.equal(formatRoundedAmount("5180000000000000000", "up"), "5.18");
-  assert.equal(formatRoundedAmount("1", "up"), "0.01");
-  assert.equal(formatRoundedAmount("0", "up"), "0");
-  assert.equal(formatRoundedAmount("-5180139345748401069", "up"), "-5.18");
-  assert.equal(formatRoundedAmount("999999999999999999999", "up"), "1,000");
 });

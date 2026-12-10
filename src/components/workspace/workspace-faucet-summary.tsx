@@ -5,6 +5,7 @@ import {
   formatDateTime,
   SectionMessage,
 } from "@/components/workspace/workspace-ui";
+import { formatRoundedAmount } from "@/lib/dual-workspace/amount";
 import type { OverviewData } from "@/lib/dual-workspace/console";
 import { TEST_CURRENCY } from "@/lib/dual-workspace/protocol";
 import { cn } from "@/lib/cn";
@@ -22,7 +23,7 @@ export function WorkspaceFaucetSummary({ data }: { data: OverviewData }) {
         {faucet.eligible ? (
           <>
             <strong className="font-bold text-(--fg)">
-              {faucet.amount.display} {TEST_CURRENCY}
+              {formatRoundedAmount(faucet.amount.baseUnits)} {TEST_CURRENCY}
             </strong>{" "}
             is available from the Sandbox faucet now.
           </>

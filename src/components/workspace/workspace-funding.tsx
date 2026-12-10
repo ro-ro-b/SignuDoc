@@ -36,6 +36,7 @@ import type {
   SectionState,
 } from "@/lib/dual-workspace/console";
 import type { SignuDocApp } from "@/lib/signudoc-app";
+import { formatRoundedAmount } from "@/lib/dual-workspace/amount";
 import type { ClaimView } from "@/lib/dual-workspace/faucet-view";
 import {
   DUAL_NETWORK_HOST,
@@ -141,6 +142,7 @@ function SandboxFunding({
   const [latest, setLatest] = useState<ClaimView | null>(null);
 
   const faucet = data.faucet.state === "ok" ? data.faucet.data : null;
+  const claimAmount = faucet ? formatRoundedAmount(faucet.amount.baseUnits) : null;
   const canClaim =
     data.permissions.state !== "ok" || data.permissions.data.updateOrganization;
   const openClaim = data.claims.find((claim) => claim.open) ?? null;
@@ -333,7 +335,7 @@ function SandboxFunding({
                 size="lg"
               >
                 {faucet.eligible
-                  ? `Claim ${faucet.amount.display} ${TEST_CURRENCY}`
+                  ? `Claim ${claimAmount} ${TEST_CURRENCY}`
                   : "Claimed this week"}
               </Button>
             </>
@@ -412,7 +414,7 @@ function SandboxFunding({
           <DialogContent showCloseButton={!sending}>
             <DialogHeader>
               <DialogTitle>
-                Claim {faucet.amount.display} {dualLabel(TEST_CURRENCY)}?
+                Claim {claimAmount} {dualLabel(TEST_CURRENCY)}?
               </DialogTitle>
               <DialogDescription><DualText>
                 Dual&apos;s Sandbox faucet credits this organization once every
@@ -433,7 +435,7 @@ function SandboxFunding({
                 </code>
               </ConfirmRow>
               <ConfirmRow label="Amount">
-                {faucet.amount.display} {dualLabel(TEST_CURRENCY)}
+                {claimAmount} {dualLabel(TEST_CURRENCY)}
                 <span className="block text-[0.75rem] font-normal text-(--secondary)">
                   <code className="break-all font-mono">
                     {faucet.amount.baseUnits}
@@ -461,7 +463,7 @@ function SandboxFunding({
               <Button disabled={sending} onClick={() => void claim()}>
                 {sending
                   ? "Claiming…"
-                  : `Claim ${faucet.amount.display} ${TEST_CURRENCY}`}
+                  : `Claim ${claimAmount} ${TEST_CURRENCY}`}
               </Button>
             </DialogFooter>
           </DialogContent>

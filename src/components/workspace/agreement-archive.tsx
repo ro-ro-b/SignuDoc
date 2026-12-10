@@ -19,7 +19,7 @@ import {
   type OwnerEncryption,
   type OwnerKey,
 } from "@/lib/dual-archive/browser-crypto";
-import { displayAmount } from "@/lib/dual-workspace/amount";
+import { formatBaseUnits, formatRoundedAmount } from "@/lib/dual-workspace/amount";
 import { Button } from "@/components/ui/button";
 import {
   formatDateTime,
@@ -760,10 +760,10 @@ function ArchivePanel({ id, reference, sandbox }: ArchivePanelProps) {
             </div>
             <div>
               <dt className="text-(--secondary)">Latest network fee</dt>
-              <dd className="font-semibold">
+              <dd className="font-semibold" title={confirmed.receipt.feeWei === null ? undefined : formatBaseUnits(confirmed.receipt.feeWei)}>
                 {dualLabel(confirmed.receipt.feeWei === null
                   ? "Fee unavailable"
-                  : `${displayAmount(confirmed.receipt.feeWei).display} ${archive?.network === "mainnet" ? "Dual" : "test Dual"}`)}
+                  : `${formatRoundedAmount(confirmed.receipt.feeWei)} ${archive?.network === "mainnet" ? "Dual" : "test Dual"}`)}
               </dd>
             </div>
           </dl>

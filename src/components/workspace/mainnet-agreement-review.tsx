@@ -105,9 +105,8 @@ export function MainnetAgreementReview({ id }: { id: string }) {
     BigInt(balance.baseUnits) > BigInt(0);
   const roundedBalance =
     balance && isBaseUnits(balance.baseUnits)
-      ? formatRoundedAmount(balance.baseUnits, "nearest")
+      ? formatRoundedAmount(balance.baseUnits)
       : null;
-  const [balanceWhole, balanceCents = ""] = (roundedBalance ?? "").split(".");
   const refreshing =
     draft.state.refreshing ||
     (network.state.status === "ready" && network.state.refreshing);
@@ -329,7 +328,7 @@ export function MainnetAgreementReview({ id }: { id: string }) {
             balance && (
               <>
                 <p className="wrap-anywhere text-xl font-bold" title={balance.display}>
-                  {roundedBalance ? `${balanceWhole}.${balanceCents.padEnd(2, "0")}` : balance.display}
+                  {roundedBalance ?? "Unavailable"}
                   <DualText> Dual</DualText>
                 </p>
                 <ReadAt at={mainnet!.readAt} />

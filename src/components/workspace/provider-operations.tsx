@@ -14,7 +14,7 @@ import { ProviderRateForm } from "@/components/workspace/provider-operations-rat
 import { SandboxChip } from "@/components/workspace/workspace-ui";
 import { getDb } from "@/lib/db/connection";
 import { tenantContextOrNull } from "@/lib/dual-tenant/context";
-import { formatBaseUnits } from "@/lib/dual-workspace/amount";
+import { formatBaseUnits, formatRoundedAmount } from "@/lib/dual-workspace/amount";
 import {
   DUAL_MAINNET_ORIGIN,
   DUAL_SANDBOX_ORIGIN,
@@ -82,7 +82,7 @@ function When({ at, date = false }: { at: number; date?: boolean }) {
 }
 
 function feeAmount(wei: string, network: Ready["network"]) {
-  return `${formatBaseUnits(wei)} ${network === "mainnet" ? "DUAL" : "test DUAL"}`;
+  return `${formatRoundedAmount(wei)} ${network === "mainnet" ? "DUAL" : "test DUAL"}`;
 }
 
 function publicActionHref(network: Ready["network"], id: string): string | null {
@@ -653,7 +653,7 @@ function FeeTrace({ statement }: { statement: Statement }) {
                       ) : (
                         <span className="font-mono">{action.actionId}</span>
                       )}
-                      <span className="text-(--fg)">
+                      <span className="text-(--fg)" title={action.status === "reconciled" && action.feeWei !== null ? formatBaseUnits(action.feeWei) : undefined}>
                         {action.status === "reconciled" &&
                         action.feeWei !== null
                           ? feeAmount(action.feeWei, statement.network)

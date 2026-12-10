@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { formatDecimalAmount } from "@/lib/dual-workspace/amount";
 import { DualWordmark } from "@/components/layout/dual-wordmark";
 import {
   mainnetFeeUrl,
@@ -93,8 +94,8 @@ export default async function CostsPage() {
               On 21 November 2026, a guest signed a test agreement on Sandbox,
               the practice network. Sending, recording the signature and sealing
               the PDF cost{" "}
-              <strong>
-                19.7072 test <DualWordmark />
+              <strong title="19.7072 test Dual">
+                {formatDecimalAmount("19.7072")} test <DualWordmark />
               </strong>
               . The receipts show US$0.04 as the test value. The workspace paid
               entirely in test tokens.
@@ -104,7 +105,7 @@ export default async function CostsPage() {
                 <li key={receipt.id}>
                   <a href={receiptLink(DUAL_SANDBOX_ORIGIN, receipt.id)}>
                     {receipt.label}
-                    <span>{receipt.tokens} test tokens</span>
+                    <span title={receipt.tokens}>{formatDecimalAmount(receipt.tokens)} test tokens</span>
                   </a>
                 </li>
               ))}

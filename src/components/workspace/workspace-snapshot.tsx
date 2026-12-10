@@ -40,7 +40,7 @@ export function WorkspaceSnapshot({ showSigningLinks = true }: { showSigningLink
             <dt>{mainnet ? "Mainnet balance" : "Sandbox balance"}</dt>
             <dd>
               {state.data.balance.state === "ok" ? (
-                <Amount amount={state.data.balance.data} rounding="nearest" size="lg" />
+                <Amount amount={state.data.balance.data} size="lg" />
               ) : (
                 <p role="status" className={styles.notice}>
                   {dualLabel(state.data.balance.message)}
